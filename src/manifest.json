@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "CTBC Mortgage Helper",
+  "version": "1.0.0",
+  "description": "Auto-fill mortgage estimation form and screenshot results",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.ctbcbank.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CTBC Mortgage Helper"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.ctbcbank.com/content/dam/minisite/long/loan/ctbc-mortgage/estimated-map.html*"
+      ],
+      "js": [
+        "src/content/index.ts"
+      ]
+    }
+  ]
+}
